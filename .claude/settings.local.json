@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(tree:*)",
+      "WebFetch(domain:docs.composio.dev)",
+      "WebFetch(domain:composio.dev)",
+      "Bash(npm run build:*)"
     ],
     "deny": [],
     "ask": []
