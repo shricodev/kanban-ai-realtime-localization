@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { GearIcon } from "@radix-ui/react-icons";
 import { useMutation } from "@tanstack/react-query";
-import { useTranslate, T } from "@tolgee/react";
+import { useTolgee, useTranslate, T } from "@tolgee/react";
 
 import { useChat } from "ai/react";
 import axios from "axios";
@@ -22,6 +22,8 @@ export const AddTask = ({ userId }: { userId: string }) => {
 
   const socket = useSocket();
 
+  const tolgee = useTolgee(["language"]);
+  const locale = tolgee.getLanguage();
   const { t } = useTranslate();
   const { toast } = useToast();
 
@@ -30,7 +32,11 @@ export const AddTask = ({ userId }: { userId: string }) => {
     handleSubmit: handleAISubmit,
     setInput: setAIInput,
     isLoading: isAILoading,
-  } = useChat();
+  } = useChat({
+    body: {
+      language: locale,
+    },
+  });
 
   useEffect(() => {
     const lastAssistantMessage = messages.findLast(

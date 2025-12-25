@@ -7,6 +7,7 @@ const MessageSchema = z.object({
 
 export const ResponseBodySchema = z.object({
   messages: z.array(MessageSchema),
+  language: z.string().optional(),
 });
 
 export type TResponseBodySchema = z.infer<typeof ResponseBodySchema>;
