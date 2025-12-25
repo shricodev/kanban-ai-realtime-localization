@@ -19,6 +19,7 @@ import { LoaderCircle } from "lucide-react";
 export const AddTask = ({ userId }: { userId: string }) => {
   const [title, setTitle] = useState<string>("");
   const [description, setDescription] = useState<string>("");
+  const [aiError, setAiError] = useState<boolean>(false);
 
   const socket = useSocket();
 
@@ -30,7 +31,24 @@ export const AddTask = ({ userId }: { userId: string }) => {
     handleSubmit: handleAISubmit,
     setInput: setAIInput,
     isLoading: isAILoading,
-  } = useChat();
+    error: aiChatError,
+  } = useChat({
+    onError: () => {
+      setAiError(true);
+      toast({
+        title: t("ai-generation-failed"),
+        description: t("ai-generation-failed-description"),
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Reset AI error when title changes
+  useEffect(() => {
+    if (aiError && title.length > 0) {
+      setAiError(false);
+    }
+  }, [title, aiError]);
 
   useEffect(() => {
     const lastAssistantMessage = messages.findLast(
@@ -38,6 +56,8 @@ export const AddTask = ({ userId }: { userId: string }) => {
     )?.content;
     if (lastAssistantMessage && description !== lastAssistantMessage) {
       setDescription(lastAssistantMessage);
+      // Clear error on successful response
+      setAiError(false);
     }
   }, [messages, description]);
 
@@ -82,6 +102,13 @@ export const AddTask = ({ userId }: { userId: string }) => {
     setTitle(event.target.value);
   };
 
+  const handleDescriptionChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    setDescription(event.target.value);
+  };
+
+  // Allow manual editing if AI had an error or if there's no description yet
+  const isDescriptionEditable = aiError || aiChatError !== undefined;
+
   return (
     <div className="flex justify-center mt-2">
       <div className="w-full max-w-5xl p-6 bg-white rounded-lg shadow-lg transition-shadow duration-300 ease-in-out hover:shadow-2xl">
@@ -109,11 +136,14 @@ export const AddTask = ({ userId }: { userId: string }) => {
           </Button>
 
           <Textarea
-            placeholder={t("task-description")}
+            placeholder={isDescriptionEditable ? t("task-description-manual") : t("task-description")}
             value={description}
-            // Prevent user input in Textarea
-            readOnly
-            className="mt-4 w-full h-28 px-4 py-2 border border-gray-300 rounded resize-none"
+            onChange={handleDescriptionChange}
+            // Only readonly during AI loading to show streaming response
+            readOnly={isAILoading}
+            className={`mt-4 w-full h-28 px-4 py-2 border rounded resize-none ${
+              isDescriptionEditable ? "border-amber-400 bg-amber-50" : "border-gray-300"
+            } ${isAILoading ? "bg-gray-100 cursor-not-allowed" : ""}`}
           />
 
           <Button

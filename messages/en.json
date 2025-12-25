@@ -13,6 +13,7 @@
   "task-title": "Task Title",
   "generate": "Generate",
   "task-description": "Task Description",
+  "task-description-manual": "Enter description manually",
   "submit": "Submit",
   "ongoing": "Ongoing",
   "completed": "Completed",
@@ -23,5 +24,7 @@
   "something-went-wrong": "Uh oh, something went wrong",
   "no-description-provided-for-this-task": "No description provided for this task",
   "failed-to-create-task": "Failed to create task",
-  "there-was-a-problem-registering-your-account": "There was a problem registering your account"
+  "there-was-a-problem-registering-your-account": "There was a problem registering your account",
+  "ai-generation-failed": "AI generation unavailable",
+  "ai-generation-failed-description": "You can enter the description manually"
 }

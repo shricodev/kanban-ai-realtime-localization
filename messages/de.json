@@ -13,6 +13,7 @@
   "task-title": "Aufgabentitel",
   "generate": "Generieren",
   "task-description": "Aufgabenbeschreibung",
+  "task-description-manual": "Beschreibung manuell eingeben",
   "submit": "Absenden",
   "ongoing": "Laufend",
   "completed": "Abgeschlossen",
@@ -23,5 +24,7 @@
   "something-went-wrong": "Oh oh, etwas ist schiefgelaufen",
   "no-description-provided-for-this-task": "Keine Beschreibung angegeben für diese Aufgabe",
   "failed-to-create-task": "Aufgabe konnte nicht erstellt werden",
-  "there-was-a-problem-registering-your-account": "Es gab ein Problem bei der Registrierung Ihres Kontos"
+  "there-was-a-problem-registering-your-account": "Es gab ein Problem bei der Registrierung Ihres Kontos",
+  "ai-generation-failed": "KI-Generierung nicht verfügbar",
+  "ai-generation-failed-description": "Sie können die Beschreibung manuell eingeben"
 }

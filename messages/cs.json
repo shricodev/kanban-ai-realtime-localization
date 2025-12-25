@@ -13,6 +13,7 @@
   "task-title": "Název úkolu",
   "generate": "Generovat",
   "task-description": "Popis úkolu",
+  "task-description-manual": "Zadejte popis ručně",
   "submit": "Odeslat",
   "ongoing": "Probíhá",
   "completed": "Dokončeno",
@@ -23,5 +24,7 @@
   "something-went-wrong": "Uh oh, něco se pokazilo",
   "no-description-provided-for-this-task": "Nebyl zadan popis pro tuto učení",
   "failed-to-create-task": "Nepodařilo se vytvořit úkol",
-  "there-was-a-problem-registering-your-account": "Při registraci vašeho účtu došlo k problému"
+  "there-was-a-problem-registering-your-account": "Při registraci vašeho účtu došlo k problému",
+  "ai-generation-failed": "Generování AI není k dispozici",
+  "ai-generation-failed-description": "Můžete zadat popis ručně"
 }

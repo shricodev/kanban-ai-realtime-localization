@@ -13,6 +13,7 @@
   "task-title": "Titre de la tâche",
   "generate": "Générer",
   "task-description": "Description de la tâche",
+  "task-description-manual": "Entrez la description manuellement",
   "submit": "Soumettre",
   "ongoing": "En cours",
   "completed": "Terminé",
@@ -23,5 +24,7 @@
   "something-went-wrong": "Oh là là, quelque chose s'est mal passé",
   "no-description-provided-for-this-task": "Aucune description fournie pour cette tâche",
   "failed-to-create-task": "Échec de la création de la tâche",
-  "there-was-a-problem-registering-your-account": "Un problème est survenu lors de l'inscription de votre compte"
+  "there-was-a-problem-registering-your-account": "Un problème est survenu lors de l'inscription de votre compte",
+  "ai-generation-failed": "Génération IA indisponible",
+  "ai-generation-failed-description": "Vous pouvez entrer la description manuellement"
 }
